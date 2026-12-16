@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 158 64% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 28% 92%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 215 28% 94%;
+    --muted-foreground: 215 16% 42%;
+    --accent: 158 64% 92%;
+    --accent-foreground: 158 64% 22%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 32% 88%;
+    --input: 214 32% 88%;
+    --ring: 158 64% 38%;
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    --background: 222 36% 7%;
+    --foreground: 210 40% 96%;
+    --card: 222 32% 10%;
+    --card-foreground: 210 40% 96%;
+    --popover: 222 32% 10%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 158 64% 44%;
+    --primary-foreground: 222 47% 7%;
+    --secondary: 217 26% 16%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 217 26% 14%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 158 40% 16%;
+    --accent-foreground: 158 64% 68%;
+    --destructive: 0 68% 52%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 217 24% 18%;
+    --input: 217 24% 20%;
+    --ring: 158 64% 44%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
