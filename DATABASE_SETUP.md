@@ -30,6 +30,7 @@ Run the files in `supabase/migrations/` in exact numeric order inside the Supaba
 1. `supabase/migrations/0001_initial_schema.sql`
 2. `supabase/migrations/0002_rls_and_storage.sql`
 3. `supabase/migrations/0003_financial_rpcs_and_views.sql`
+4. `supabase/migrations/0004_authenticated_grants.sql`
 
 ## 4. Verification Checklist
 - Confirm all 23 tables and `account_balances_v` exist in `public` schema.
