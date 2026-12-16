@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, Navigate } from 'react-router-dom';
-import { Lock, Mail, UserPlus, User } from 'lucide-react';
+import { AlertTriangle, Lock, Mail, UserPlus, User } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/services/supabase/client';
 
@@ -69,6 +69,20 @@ export function SignupPage() {
             Private, row-level secured personal finance workspace.
           </p>
         </div>
+
+        {!isConfigured && (
+          <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-200">
+            <div className="flex items-start gap-2.5">
+              <AlertTriangle className="h-5 w-5 shrink-0 text-amber-400" />
+              <div className="space-y-1">
+                <p className="font-medium">Supabase setup required</p>
+                <p className="text-xs text-amber-200/80">
+                  Set <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> in your environment configuration.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
 
         {errorMessage && (
           <div role="alert" className="rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-red-300">

@@ -33,6 +33,7 @@ import { Modal } from '@/components/ui/Modal';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePreferences } from '@/contexts/PreferencesContext';
 import { useToast } from '@/contexts/ToastContext';
+import { getErrorMessage } from '@/lib/errors';
 import {
   addDaysToIsoDate,
   addPaise,
@@ -382,7 +383,7 @@ export function DashboardPage() {
       <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-6 text-sm">
         <p className="font-semibold text-red-300">Unable to load dashboard financial data</p>
         <p className="mt-1 text-xs text-muted-foreground">
-          {data.error instanceof Error ? data.error.message : 'Unexpected database query error.'}
+          {getErrorMessage(data.error, 'Unexpected database query error.')}
         </p>
         <button
           type="button"

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle2, Landmark, ShieldAlert } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
+import { getErrorMessage } from '@/lib/errors';
 import { requireSupabaseClient } from '@/services/supabase/client';
 
 /**
@@ -79,20 +80,28 @@ export function OnboardingPage() {
 
       const { error: prefError } = await client
         .from('user_preferences')
-        .update({ default_tds_bps: tdsBps })
-        .eq('user_id', user.id);
+        .upsert({ user_id: user.id, default_tds_bps: tdsBps }, { onConflict: 'user_id' });
       if (prefError) throw prefError;
 
       const { error: profileError } = await client
         .from('profiles')
-        .update({ onboarding_completed: true })
-        .eq('id', user.id);
+        .upsert(
+          {
+            id: user.id,
+            display_name:
+              (user.user_metadata?.display_name as string | undefined)?.trim() ||
+              user.email?.split('@')[0] ||
+              'PaisaFlow User',
+            onboarding_completed: true,
+          },
+          { onConflict: 'id' }
+        );
       if (profileError) throw profileError;
 
       await refreshProfile();
       navigate('/dashboard', { replace: true });
     } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : 'Failed to save initial setup.');
+      setErrorMessage(getErrorMessage(err, 'Failed to save initial setup.'));
     } finally {
       setSubmitting(false);
     }

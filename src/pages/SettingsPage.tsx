@@ -4,6 +4,7 @@ import { Bell, Database, Download, Palette, Plus, Save, Sliders, Tag } from 'luc
 import { useAuth } from '@/contexts/AuthContext';
 import { usePreferences, type AppPreferences } from '@/contexts/PreferencesContext';
 import { useToast } from '@/contexts/ToastContext';
+import { getErrorMessage } from '@/lib/errors';
 import { formatInr, parseInrToPaise, type WeekStartDay } from '@/domain/finance';
 import { useDashboardData, useInvalidateFinanceQueries } from '@/hooks/useFinanceData';
 import { triggerBrowserDownload } from '@/services/reports';
@@ -96,8 +97,7 @@ export function SettingsPage() {
         const client = requireSupabaseClient();
         const { error } = await client
           .from('profiles')
-          .update({ display_name: displayName.trim() })
-          .eq('id', user.id);
+          .upsert({ id: user.id, display_name: displayName.trim() }, { onConflict: 'id' });
         if (error) throw error;
         await refreshProfile();
       }
@@ -119,7 +119,7 @@ export function SettingsPage() {
       pushToast({
         variant: 'error',
         title: 'Failed to save settings',
-        description: err instanceof Error ? err.message : 'Unexpected error.',
+        description: getErrorMessage(err, 'Unexpected error.'),
       });
     } finally {
       setSavingPref(false);
@@ -151,7 +151,7 @@ export function SettingsPage() {
       pushToast({
         variant: 'error',
         title: 'Could not add category',
-        description: err instanceof Error ? err.message : 'Check for duplicate name.',
+        description: getErrorMessage(err, 'Check for duplicate name.'),
       });
     } finally {
       setCreatingCat(false);

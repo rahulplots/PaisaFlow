@@ -25,6 +25,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePreferences } from '@/contexts/PreferencesContext';
 import { useToast } from '@/contexts/ToastContext';
+import { getErrorMessage } from '@/lib/errors';
 import {
   buildGeneratedReport,
   formatInr,
@@ -481,9 +482,7 @@ export function ReportsPage() {
         <div className="flex items-center gap-2 rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>
-            {sourceQuery.error instanceof Error
-              ? sourceQuery.error.message
-              : 'Failed to load database records for reporting.'}
+            {getErrorMessage(sourceQuery.error, 'Failed to load database records for reporting.')}
           </span>
         </div>
       )}

@@ -6,6 +6,7 @@ import { Modal } from '@/components/ui/Modal';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePreferences } from '@/contexts/PreferencesContext';
 import { useToast } from '@/contexts/ToastContext';
+import { getErrorMessage } from '@/lib/errors';
 import {
   addDaysToIsoDate,
   addPaise,
@@ -98,7 +99,7 @@ export function EarningsPage() {
       pushToast({
         variant: 'error',
         title: 'Could not create period',
-        description: err instanceof Error ? err.message : 'Check if this period already exists.',
+        description: getErrorMessage(err, 'Check if this period already exists.'),
       });
     }
   };
@@ -166,7 +167,7 @@ export function EarningsPage() {
       pushToast({
         variant: 'error',
         title: 'Failed to save earnings',
-        description: err instanceof Error ? err.message : 'Unexpected error.',
+        description: getErrorMessage(err, 'Unexpected error.'),
       });
     } finally {
       setSaving(false);

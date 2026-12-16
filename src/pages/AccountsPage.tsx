@@ -6,6 +6,7 @@ import { Modal } from '@/components/ui/Modal';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePreferences } from '@/contexts/PreferencesContext';
 import { useToast } from '@/contexts/ToastContext';
+import { getErrorMessage } from '@/lib/errors';
 import {
   addPaise,
   computeStatementDiscrepancyPaise,
@@ -147,7 +148,7 @@ export function AccountsPage() {
       pushToast({
         variant: 'error',
         title: 'Could not save account',
-        description: err instanceof Error ? err.message : 'Unexpected error.',
+        description: getErrorMessage(err, 'Unexpected error.'),
       });
     } finally {
       setSavingAcc(false);
@@ -189,7 +190,7 @@ export function AccountsPage() {
       pushToast({
         variant: 'error',
         title: 'Transfer failed',
-        description: err instanceof Error ? err.message : 'Unable to transfer.',
+        description: getErrorMessage(err, 'Unable to transfer.'),
       });
     } finally {
       setTransferring(false);
@@ -231,7 +232,7 @@ export function AccountsPage() {
       pushToast({
         variant: 'error',
         title: 'Reconciliation failed',
-        description: err instanceof Error ? err.message : 'Unexpected error.',
+        description: getErrorMessage(err, 'Unexpected error.'),
       });
     } finally {
       setReconciling(false);
