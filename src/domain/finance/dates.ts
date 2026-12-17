@@ -37,6 +37,20 @@ export function isValidIsoDate(dateStr: string): boolean {
 }
 
 /**
+ * Formats a Date into a human-friendly calendar string (e.g. "Thu, 17 Dec 2026")
+ * in the user's configured IANA timezone (default Asia/Kolkata).
+ */
+export function formatTodayDisplay(date: Date = new Date(), timeZone = 'Asia/Kolkata'): string {
+  return new Intl.DateTimeFormat('en-IN', {
+    timeZone,
+    weekday: 'short',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  }).format(date);
+}
+
+/**
  * Formats a Date into YYYY-MM-DD in the given IANA timezone (default Asia/Kolkata).
  */
 export function getLocalDateString(date: Date = new Date(), timeZone = 'Asia/Kolkata'): string {

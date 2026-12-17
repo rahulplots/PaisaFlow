@@ -23,6 +23,7 @@ import {
 import { QuickAddTransactionModal } from '@/components/transactions/QuickAddTransactionModal';
 import { PaisaFlowLogo } from '@/components/ui/FintechIcons';
 import { useAuth } from '@/contexts/AuthContext';
+import { formatTodayDisplay } from '@/domain/finance';
 import { useDashboardData } from '@/hooks/useFinanceData';
 
 const NAV_ITEMS = [
@@ -46,6 +47,7 @@ export function AppShell() {
   const data = useDashboardData();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [quickAddOpen, setQuickAddOpen] = useState(false);
+  const todayFormatted = formatTodayDisplay(new Date(), profile?.timezone ?? 'Asia/Kolkata');
 
   // Keyboard shortcut: Shift+N opens Quick Add when not typing in an input
   useEffect(() => {
@@ -68,7 +70,7 @@ export function AppShell() {
   }, []);
 
   return (
-    <div className="min-h-screen flex bg-background text-foreground">
+    <div className="min-h-screen flex bg-background text-foreground overflow-x-hidden">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:w-64 lg:flex-col border-r border-border bg-card/90 backdrop-blur-md">
         <div className="flex h-16 items-center gap-3 border-b border-border px-5">
@@ -191,9 +193,16 @@ export function AppShell() {
                 <p className="text-[10px] text-muted-foreground">Track · Plan · Grow</p>
               </div>
             </div>
-            <span className="hidden lg:inline text-xs font-medium text-muted-foreground">
-              Know where your money goes. Know where your money should go.
-            </span>
+            <div className="hidden lg:flex items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2AA198]/35 bg-[#085C5E]/25 px-3 py-1 text-[11px] font-medium text-[#88F5E3]">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+                <span>Ledger Synced</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                <CalendarDays className="h-3.5 w-3.5 text-primary" />
+                <span>{todayFormatted}</span>
+              </span>
+            </div>
           </div>
 
           <div className="flex items-center gap-2.5">
@@ -219,7 +228,7 @@ export function AppShell() {
           </div>
         </header>
 
-        <main className="flex-1 p-4 lg:p-6">
+        <main className="flex-1 min-w-0 p-4 lg:p-6">
           <Outlet />
         </main>
       </div>

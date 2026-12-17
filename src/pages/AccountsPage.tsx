@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Archive, ArrowLeftRight, CheckCircle2, Edit3, Landmark, Plus, Scale } from 'lucide-react';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Modal } from '@/components/ui/Modal';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePreferences } from '@/contexts/PreferencesContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -251,51 +252,53 @@ export function AccountsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Accounts & Balances</h1>
-          <p className="text-xs text-muted-foreground">
+      <PageHeader
+        icon={Landmark}
+        title="Accounts & Balances"
+        subtitle={
+          <>
             Total Actual Cash across {activeAccounts.length} active account(s):{' '}
-            <strong className="text-foreground tabular-nums">
+            <strong className="text-white tabular-nums">
               {formatInr(totalCashPaise, { showPaise })}
             </strong>
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <label className="flex items-center gap-1.5 text-xs text-muted-foreground cursor-pointer pr-2">
-            <input
-              type="checkbox"
-              checked={showArchived}
-              onChange={(e) => setShowArchived(e.target.checked)}
-              className="h-3.5 w-3.5 accent-primary"
-            />
-            Show archived
-          </label>
-          {activeAccounts.length >= 2 && (
+          </>
+        }
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="flex cursor-pointer items-center gap-1.5 rounded-full border border-[#88F5E3]/25 bg-[#021048]/40 px-3 py-1.5 text-xs text-white/90">
+              <input
+                type="checkbox"
+                checked={showArchived}
+                onChange={(e) => setShowArchived(e.target.checked)}
+                className="h-3.5 w-3.5 accent-primary"
+              />
+              Show archived
+            </label>
+            {activeAccounts.length >= 2 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setFromAccId(activeAccounts[0].account_id);
+                  setToAccId(activeAccounts[1].account_id);
+                  setTransferOpen(true);
+                }}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#88F5E3]/30 bg-[#021048]/60 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#021048]/90"
+              >
+                <ArrowLeftRight className="h-3.5 w-3.5 text-[#88F5E3]" />
+                Internal Transfer
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => {
-                setFromAccId(activeAccounts[0].account_id);
-                setToAccId(activeAccounts[1].account_id);
-                setTransferOpen(true);
-              }}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium hover:bg-muted"
+              onClick={openCreateModal}
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground shadow-sm hover:opacity-90"
             >
-              <ArrowLeftRight className="h-3.5 w-3.5" />
-              Internal Transfer
+              <Plus className="h-3.5 w-3.5" />
+              Add Account
             </button>
-          )}
-          <button
-            type="button"
-            onClick={openCreateModal}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            Add Account
-          </button>
-        </div>
-      </div>
+          </div>
+        }
+      />
 
       {visibleAccounts.length === 0 ? (
         <EmptyState

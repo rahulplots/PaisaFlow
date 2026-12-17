@@ -4,6 +4,7 @@ import { AlertTriangle, Plus, Receipt, Trash2 } from 'lucide-react';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Modal } from '@/components/ui/Modal';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePreferences } from '@/contexts/PreferencesContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -152,23 +153,21 @@ export function BudgetsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Budgets & Envelopes</h1>
-          <p className="text-xs text-muted-foreground">
-            Compare planned weekly/monthly limits against real posted expenses with threshold alerts.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setModalOpen(true)}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
-        >
-          <Plus className="h-3.5 w-3.5" />
-          New Budget
-        </button>
-      </div>
+      <PageHeader
+        icon={Receipt}
+        title="Budgets & Envelopes"
+        subtitle="Compare planned weekly/monthly limits against real posted expenses with threshold alerts."
+        actions={
+          <button
+            type="button"
+            onClick={() => setModalOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground shadow-sm hover:opacity-90"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            New Budget
+          </button>
+        }
+      />
 
       {(budgetsQuery.data ?? []).length === 0 ? (
         <EmptyState

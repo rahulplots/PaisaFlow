@@ -54,7 +54,7 @@ export function LoginPage() {
           </div>
           <h1 className="text-2xl font-semibold tracking-tight">Sign in to PaisaFlow</h1>
           <p className="text-sm text-muted-foreground">
-            Know where your money goes. Know where your money should go.
+            Real-time cash ledger, payout tracking, and isolated debt control.
           </p>
         </div>
 

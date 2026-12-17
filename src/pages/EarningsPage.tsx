@@ -3,6 +3,7 @@ import { Briefcase, Info, Plus, Trash2 } from 'lucide-react';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Modal } from '@/components/ui/Modal';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePreferences } from '@/contexts/PreferencesContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -195,47 +196,45 @@ export function EarningsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Daily Gig Earnings</h1>
-          <p className="text-xs text-muted-foreground">
-            Track daily BigBasket orders, incentives, and deductions by weekly payout cycle.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {data.salaryPeriods.length > 0 && (
-            <select
-              aria-label="Select salary period"
-              value={selectedPeriodId}
-              onChange={(e) => setSelectedPeriodId(e.target.value)}
-              className="rounded-lg border border-input bg-card px-3 py-1.5 text-xs"
+      <PageHeader
+        icon={Briefcase}
+        title="Daily Gig Earnings"
+        subtitle="Track daily BigBasket orders, incentives, and deductions by weekly payout cycle."
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            {data.salaryPeriods.length > 0 && (
+              <select
+                aria-label="Select salary period"
+                value={selectedPeriodId}
+                onChange={(e) => setSelectedPeriodId(e.target.value)}
+                className="rounded-full border border-[#88F5E3]/30 bg-[#021048]/80 px-3 py-1.5 text-xs text-white"
+              >
+                {data.salaryPeriods.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.platform_name}: {p.period_start} to {p.period_end} ({p.status})
+                  </option>
+                ))}
+              </select>
+            )}
+            <button
+              type="button"
+              onClick={() => void handleQuickCreateCurrentWeekPeriod()}
+              className="rounded-full border border-[#88F5E3]/30 bg-[#021048]/60 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#021048]/90"
             >
-              {data.salaryPeriods.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.platform_name}: {p.period_start} to {p.period_end} ({p.status})
-                </option>
-              ))}
-            </select>
-          )}
-          <button
-            type="button"
-            onClick={() => void handleQuickCreateCurrentWeekPeriod()}
-            className="rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium hover:bg-muted"
-          >
-            + Current Week Period
-          </button>
-          <button
-            type="button"
-            disabled={!selectedPeriodId}
-            onClick={() => openEditOrNew()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-40"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            Log Daily Earnings
-          </button>
-        </div>
-      </div>
+              + Current Week Period
+            </button>
+            <button
+              type="button"
+              disabled={!selectedPeriodId}
+              onClick={() => openEditOrNew()}
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground shadow-sm hover:opacity-90 disabled:opacity-40"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              Log Daily Earnings
+            </button>
+          </div>
+        }
+      />
 
       <div className="flex items-center gap-2.5 rounded-xl border border-border bg-card px-4 py-3 text-xs text-muted-foreground">
         <Info className="h-4 w-4 shrink-0 text-primary" />

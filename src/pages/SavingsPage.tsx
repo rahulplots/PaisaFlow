@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowDownCircle, ArrowUpCircle, PiggyBank, Plus, Shield } from 'lucide-react';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Modal } from '@/components/ui/Modal';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePreferences } from '@/contexts/PreferencesContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -140,26 +141,28 @@ export function SavingsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Savings Goals & Emergency Fund</h1>
-          <p className="text-xs text-muted-foreground">
+      <PageHeader
+        icon={PiggyBank}
+        title="Savings Goals & Emergency Fund"
+        subtitle={
+          <>
             Total allocated savings:{' '}
-            <strong className="text-emerald-400 tabular-nums">
+            <strong className="text-[#88F5E3] tabular-nums">
               {formatInr(totalSavedPaise, { showPaise })}
             </strong>
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setGoalModalOpen(true)}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
-        >
-          <Plus className="h-3.5 w-3.5" />
-          New Savings Goal
-        </button>
-      </div>
+          </>
+        }
+        actions={
+          <button
+            type="button"
+            onClick={() => setGoalModalOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground shadow-sm hover:opacity-90"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            New Savings Goal
+          </button>
+        }
+      />
 
       {data.savingsGoals.length === 0 ? (
         <EmptyState

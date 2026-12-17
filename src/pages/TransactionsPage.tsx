@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import {
+  ArrowLeftRight,
   ArrowUpDown,
   Ban,
   Copy,
@@ -17,6 +18,7 @@ import { QuickAddTransactionModal } from '@/components/transactions/QuickAddTran
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Modal } from '@/components/ui/Modal';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePreferences } from '@/contexts/PreferencesContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -316,41 +318,43 @@ export function TransactionsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Transaction Manager</h1>
-          <p className="text-xs text-muted-foreground">
+      <PageHeader
+        icon={ArrowLeftRight}
+        title="Transaction Manager"
+        subtitle={
+          <>
             Posted cash ledger • {filtered.length} matching row(s) • Credits:{' '}
-            <span className="text-emerald-400 font-medium tabular-nums">
+            <span className="font-semibold text-[#88F5E3] tabular-nums">
               {formatInr(postedFilteredSummary.credits, { showPaise })}
             </span>{' '}
             • Debits:{' '}
-            <span className="text-red-400 font-medium tabular-nums">
+            <span className="font-semibold text-rose-300 tabular-nums">
               {formatInr(postedFilteredSummary.debits, { showPaise })}
             </span>
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={handleExportCsv}
-            disabled={filtered.length === 0}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium hover:bg-muted disabled:opacity-40"
-          >
-            <Download className="h-3.5 w-3.5" />
-            Export Filtered CSV
-          </button>
-          <button
-            type="button"
-            onClick={() => setQuickAddOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            Add Transaction
-          </button>
-        </div>
-      </div>
+          </>
+        }
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              disabled={filtered.length === 0}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#88F5E3]/30 bg-[#021048]/60 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#021048]/90 disabled:opacity-40"
+            >
+              <Download className="h-3.5 w-3.5 text-[#88F5E3]" />
+              Export Filtered CSV
+            </button>
+            <button
+              type="button"
+              onClick={() => setQuickAddOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground shadow-sm hover:opacity-90"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              Add Transaction
+            </button>
+          </div>
+        }
+      />
 
       {/* Filters Bar */}
       <div className="rounded-xl border border-border bg-card p-4 space-y-3">

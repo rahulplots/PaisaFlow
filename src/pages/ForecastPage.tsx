@@ -22,6 +22,7 @@ import {
   YAxis,
 } from 'recharts';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePreferences } from '@/contexts/PreferencesContext';
 import {
@@ -179,32 +180,29 @@ export function ForecastPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header & Horizon Switcher */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Financial Intelligence & Forecast</h1>
-          <p className="text-sm text-muted-foreground">
-            Runway estimates, cash-flow projections, burn-rate analytics, and shortage alerts.
-          </p>
-        </div>
-
-        <div className="inline-flex rounded-lg border border-border bg-card p-1">
-          {([7, 14, 30] as const).map((days) => (
-            <button
-              key={days}
-              type="button"
-              onClick={() => setHorizonDays(days)}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
-                horizonDays === days
-                  ? 'bg-primary text-primary-foreground'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              {days}-Day Forecast
-            </button>
-          ))}
-        </div>
-      </div>
+      <PageHeader
+        icon={TrendingUp}
+        title="Financial Intelligence & Forecast"
+        subtitle="Runway estimates, cash-flow projections, burn-rate analytics, and shortage alerts."
+        actions={
+          <div className="inline-flex rounded-full border border-[#88F5E3]/25 bg-[#021048]/60 p-1">
+            {([7, 14, 30] as const).map((days) => (
+              <button
+                key={days}
+                type="button"
+                onClick={() => setHorizonDays(days)}
+                className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                  horizonDays === days
+                    ? 'bg-primary text-primary-foreground shadow-sm'
+                    : 'text-white/80 hover:text-white'
+                }`}
+              >
+                {days}-Day Forecast
+              </button>
+            ))}
+          </div>
+        }
+      />
 
       {/* Actual vs Forecast Separation Notice */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-xs">

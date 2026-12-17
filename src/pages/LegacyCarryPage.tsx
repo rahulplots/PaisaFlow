@@ -12,6 +12,7 @@ import {
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Modal } from '@/components/ui/Modal';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePreferences } from '@/contexts/PreferencesContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -292,23 +293,21 @@ export function LegacyCarryPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Legacy Carry Manager</h1>
-          <p className="text-xs text-muted-foreground">
-            Historical unpaid obligations tracked independently from current bank liquidity.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setAddOpen(true)}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
-        >
-          <Plus className="h-3.5 w-3.5" />
-          Add Legacy Obligation
-        </button>
-      </div>
+      <PageHeader
+        icon={History}
+        title="Legacy Carry Manager"
+        subtitle="Historical unpaid obligations tracked independently from current bank liquidity."
+        actions={
+          <button
+            type="button"
+            onClick={() => setAddOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground shadow-sm hover:opacity-90"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            Add Legacy Obligation
+          </button>
+        }
+      />
 
       {/* Isolation Banner */}
       <div className="grid gap-4 sm:grid-cols-2">

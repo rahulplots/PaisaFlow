@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { Bell, Database, Download, Palette, Plus, Save, Sliders, Tag } from 'lucide-react';
+import { Bell, Database, Download, Palette, Plus, Save, Settings, Sliders, Tag } from 'lucide-react';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePreferences, type AppPreferences } from '@/contexts/PreferencesContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -160,12 +161,11 @@ export function SettingsPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Settings & Personalization</h1>
-        <p className="text-xs text-muted-foreground">
-          Customize appearance, financial calculation defaults, categories, and optional alerts.
-        </p>
-      </div>
+      <PageHeader
+        icon={Settings}
+        title="Settings & Personalization"
+        subtitle="Customize appearance, financial calculation defaults, categories, and optional alerts."
+      />
 
       {/* Appearance */}
       <section className="rounded-xl border border-border bg-card p-6 space-y-4">

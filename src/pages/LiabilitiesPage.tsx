@@ -4,6 +4,7 @@ import { CalendarClock, PauseCircle, PlayCircle, Plus, Scale, Trash2, Wallet } f
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Modal } from '@/components/ui/Modal';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePreferences } from '@/contexts/PreferencesContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -231,32 +232,31 @@ export function LiabilitiesPage() {
     <div className="space-y-8">
       {/* Liabilities Section */}
       <section className="space-y-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Liabilities & Active Commitments</h1>
-            <p className="text-xs text-muted-foreground">
-              Manage Bike EMIs, personal loans, and active Safe-to-Spend payment reservations.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setComModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium hover:bg-muted"
-            >
-              <CalendarClock className="h-3.5 w-3.5 text-amber-400" />
-              Add Commitment
-            </button>
-            <button
-              type="button"
-              onClick={() => setLibModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground"
-            >
-              <Plus className="h-3.5 w-3.5" />
-              Add Liability
-            </button>
-          </div>
-        </div>
+        <PageHeader
+          icon={Scale}
+          title="Liabilities & Active Commitments"
+          subtitle="Manage Bike EMIs, personal loans, and active Safe-to-Spend payment reservations."
+          actions={
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setComModalOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#88F5E3]/30 bg-[#021048]/60 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#021048]/90"
+              >
+                <CalendarClock className="h-3.5 w-3.5 text-amber-300" />
+                Add Commitment
+              </button>
+              <button
+                type="button"
+                onClick={() => setLibModalOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground shadow-sm hover:opacity-90"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                Add Liability
+              </button>
+            </div>
+          }
+        />
 
         {data.liabilities.length === 0 ? (
           <EmptyState

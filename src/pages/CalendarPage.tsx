@@ -20,6 +20,7 @@ import {
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Modal } from '@/components/ui/Modal';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePreferences } from '@/contexts/PreferencesContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -434,41 +435,38 @@ export function CalendarPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Calendar & Automation</h1>
-          <p className="text-sm text-muted-foreground">
-            Track EMIs, expected payouts, recurring schedules, and user-controlled reminders.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <Link
-            to="/settings"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium hover:bg-muted"
-          >
-            <Settings className="h-3.5 w-3.5" />
-            Alert Preferences
-          </Link>
-          <button
-            type="button"
-            onClick={openNewRuleModal}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-xs font-semibold hover:bg-muted"
-          >
-            <Repeat className="h-3.5 w-3.5 text-primary" />
-            New Recurring Rule
-          </button>
-          <button
-            type="button"
-            onClick={() => openNewReminder(selectedDate)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            Add Reminder
-          </button>
-        </div>
-      </div>
+      <PageHeader
+        icon={CalendarDays}
+        title="Calendar & Automation"
+        subtitle="Track EMIs, expected payouts, recurring schedules, and user-controlled reminders."
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              to="/settings"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#88F5E3]/30 bg-[#021048]/60 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#021048]/90"
+            >
+              <Settings className="h-3.5 w-3.5 text-[#88F5E3]" />
+              Alert Preferences
+            </Link>
+            <button
+              type="button"
+              onClick={openNewRuleModal}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#88F5E3]/30 bg-[#021048]/60 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#021048]/90"
+            >
+              <Repeat className="h-3.5 w-3.5 text-[#88F5E3]" />
+              New Recurring Rule
+            </button>
+            <button
+              type="button"
+              onClick={() => openNewReminder(selectedDate)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground shadow-sm hover:opacity-90"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              Add Reminder
+            </button>
+          </div>
+        }
+      />
 
       {/* Active Automation Alerts */}
       {automationAlerts.length > 0 && (

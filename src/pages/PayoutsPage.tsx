@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { CheckCircle2, Plus, Wallet } from 'lucide-react';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Modal } from '@/components/ui/Modal';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePreferences } from '@/contexts/PreferencesContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -173,23 +174,21 @@ export function PayoutsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Salary & Payout Manager</h1>
-          <p className="text-xs text-muted-foreground">
-            Compare expected weekly gig payouts against actual bank receipts without double-counting.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setPeriodModalOpen(true)}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
-        >
-          <Plus className="h-3.5 w-3.5" />
-          New Salary Period
-        </button>
-      </div>
+      <PageHeader
+        icon={Wallet}
+        title="Salary & Payout Manager"
+        subtitle="Compare expected weekly gig payouts against actual bank receipts without double-counting."
+        actions={
+          <button
+            type="button"
+            onClick={() => setPeriodModalOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground shadow-sm hover:opacity-90"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            New Salary Period
+          </button>
+        }
+      />
 
       {data.salaryPeriods.length === 0 ? (
         <EmptyState

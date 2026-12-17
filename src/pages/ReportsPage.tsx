@@ -22,6 +22,7 @@ import {
   YAxis,
 } from 'recharts';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePreferences } from '@/contexts/PreferencesContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -215,57 +216,54 @@ export function ReportsPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Reports Centre</h1>
-          <p className="text-sm text-muted-foreground">
-            Database-reconciled financial statements, preview, and instant PDF, Excel, or CSV exports.
-          </p>
-        </div>
+      <PageHeader
+        icon={FileSpreadsheet}
+        title="Reports Centre"
+        subtitle="Database-reconciled financial statements, preview, and instant PDF, Excel, or CSV exports."
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => void sourceQuery.refetch()}
+              disabled={sourceQuery.isFetching}
+              className="inline-flex items-center gap-2 rounded-full border border-[#88F5E3]/30 bg-[#021048]/60 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#021048]/90 disabled:opacity-50"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 text-[#88F5E3] ${sourceQuery.isFetching ? 'animate-spin' : ''}`} />
+              Refresh DB Data
+            </button>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => void sourceQuery.refetch()}
-            disabled={sourceQuery.isFetching}
-            className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium hover:bg-muted disabled:opacity-50"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${sourceQuery.isFetching ? 'animate-spin' : ''}`} />
-            Refresh DB Data
-          </button>
+            <button
+              type="button"
+              onClick={() => void handleExport('pdf')}
+              disabled={!report || exportingFormat !== null}
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground shadow-sm hover:opacity-90 disabled:opacity-50"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              {exportingFormat === 'pdf' ? 'Building PDF...' : 'Download PDF'}
+            </button>
 
-          <button
-            type="button"
-            onClick={() => void handleExport('pdf')}
-            disabled={!report || exportingFormat !== null}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50"
-          >
-            <FileText className="h-3.5 w-3.5" />
-            {exportingFormat === 'pdf' ? 'Building PDF...' : 'Download PDF'}
-          </button>
+            <button
+              type="button"
+              onClick={() => void handleExport('excel')}
+              disabled={!report || exportingFormat !== null}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#88F5E3]/30 bg-[#021048]/60 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#021048]/90 disabled:opacity-50"
+            >
+              <FileSpreadsheet className="h-3.5 w-3.5 text-[#88F5E3]" />
+              {exportingFormat === 'excel' ? 'Building Excel...' : 'Download Excel'}
+            </button>
 
-          <button
-            type="button"
-            onClick={() => void handleExport('excel')}
-            disabled={!report || exportingFormat !== null}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-xs font-semibold hover:bg-muted disabled:opacity-50"
-          >
-            <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-500" />
-            {exportingFormat === 'excel' ? 'Building Excel...' : 'Download Excel'}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => void handleExport('csv')}
-            disabled={!report || exportingFormat !== null}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-xs font-semibold hover:bg-muted disabled:opacity-50"
-          >
-            <Download className="h-3.5 w-3.5" />
-            {exportingFormat === 'csv' ? 'Building CSV...' : 'Download CSV'}
-          </button>
-        </div>
-      </div>
+            <button
+              type="button"
+              onClick={() => void handleExport('csv')}
+              disabled={!report || exportingFormat !== null}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#88F5E3]/30 bg-[#021048]/60 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#021048]/90 disabled:opacity-50"
+            >
+              <Download className="h-3.5 w-3.5 text-[#88F5E3]" />
+              {exportingFormat === 'csv' ? 'Building CSV...' : 'Download CSV'}
+            </button>
+          </div>
+        }
+      />
 
       {/* Filters Panel */}
       <section className="rounded-xl border border-border bg-card p-5 space-y-4">

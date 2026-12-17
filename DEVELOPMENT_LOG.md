@@ -113,3 +113,13 @@
   - Created custom vector fintech icons & brand illustrations (`PaisaFlowLogo`, `HeroWalletIllustration`, `SparklineAccent`, `MiniBarsAccent`, `AmberWaveAccent`) in `src/components/ui/FintechIcons.tsx`.
   - Upgraded `AppShell.tsx` (branded header/drawer, floating centered `+` mobile quick-action FAB, profile shortcut), `DashboardPage.tsx` (hero banner, pill timeframe switcher, icon-badged 4-pillar cards with privacy eye-toggle, `"Plan smart. Spend better."` insight strip), `DashboardCharts.tsx`, `LoginPage.tsx`, and `SignupPage.tsx`.
   - Verified `npm run lint`, `npm test` (`11` test files, `54` tests), and `npm run build`.
+
+## v1.2 UI Consistency — Institutional Microcopy, Today's Date & Unified Page Headers
+- **Date:** 2026-12-17
+- **Status:** Implemented & Locally Verified
+- **Completed:**
+  - Replaced unhighlighted slogan copy in `AppShell.tsx` and `LoginPage.tsx` with institutional fintech status (`Ledger Synced` pill) and operational subtitle (`Real-time cash ledger, payout tracking, and isolated debt control.`).
+  - Added `formatTodayDisplay` in `src/domain/finance/dates.ts` (`en-IN`, user timezone `Asia/Kolkata`) and displayed today's formatted date in the `AppShell` header and unified page headers.
+  - Created shared `PageHeader` component (`src/components/ui/PageHeader.tsx`) with Midnight Navy → Deep Teal gradient, icon badge, today's date badge, and responsive action slot, and rolled it out across all 13 pages (`DashboardPage`, `TransactionsPage`, `AccountsPage`, `EarningsPage`, `PayoutsPage`, `LegacyCarryPage`, `LiabilitiesPage`, `BudgetsPage`, `SavingsPage`, `ForecastPage`, `CalendarPage`, `ReportsPage`, `SettingsPage`).
+  - Added `overflow-x-hidden` on `html, body` (`src/index.css`) and outer `AppShell` flex wrapper (`min-w-0` on `<main>`) to eliminate mobile horizontal scroll overflow.
+  - Verified `npm run lint` (`tsc --noEmit`), `npm test` (`11` test files, `54` tests), and `npm run build`.

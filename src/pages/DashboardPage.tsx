@@ -46,6 +46,7 @@ import {
   SparklineAccent,
 } from '@/components/ui/FintechIcons';
 import { Modal } from '@/components/ui/Modal';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePreferences } from '@/contexts/PreferencesContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -416,28 +417,22 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      {/* Hero Header Card */}
-      <section className="relative overflow-hidden rounded-2xl border border-[#2AA198]/35 bg-gradient-to-br from-[#021048] via-[#052954] to-[#085C5E]/90 p-5 text-white shadow-lg shadow-[#021048]/40">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#88F5E3]/30 bg-[#085C5E]/60 text-[#88F5E3]">
-              <CalendarDays className="h-5 w-5" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-white">Financial Dashboard</h1>
-              <p className="mt-0.5 text-xs text-[#88F5E3]/80">
-                Live database position • Range:{' '}
-                <span className="font-semibold text-white">{activeRange.startDate}</span> to{' '}
-                <span className="font-semibold text-white">{activeRange.endDate}</span>
-              </p>
-            </div>
-          </div>
-
+      <PageHeader
+        icon={CalendarDays}
+        title="Financial Dashboard"
+        subtitle={
+          <>
+            Live database position • Range:{' '}
+            <span className="font-semibold text-white">{activeRange.startDate}</span> to{' '}
+            <span className="font-semibold text-white">{activeRange.endDate}</span>
+          </>
+        }
+        illustration={
           <div className="hidden sm:block shrink-0">
             <HeroWalletIllustration className="h-20 w-28 drop-shadow-md" />
           </div>
-        </div>
-      </section>
+        }
+      />
 
       {/* Timeframe Pills & Action Controls */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
