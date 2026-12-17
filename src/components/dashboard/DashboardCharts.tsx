@@ -43,7 +43,7 @@ export interface PayoutComparisonPoint {
   actualInr: number;
 }
 
-const CHART_PALETTE = ['#10b981', '#3b82f6', '#f59e0b', '#ec4899', '#8b5cf6', '#06b6d4', '#f97316'];
+const CHART_PALETTE = ['#88F5E3', '#2AA198', '#38bdf8', '#f59e0b', '#a78bfa', '#085C5E', '#fb7185'];
 
 function InrTooltipFormatter(value: number | string, showPaise: boolean) {
   const num = typeof value === 'number' ? value : Number(value);

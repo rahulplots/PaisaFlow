@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet } from 'react-router-dom';
 import {
   ArrowLeftRight,
-  BarChart3,
   Briefcase,
   CalendarDays,
   FileSpreadsheet,
@@ -17,10 +16,12 @@ import {
   Scale,
   Settings,
   TrendingUp,
+  User,
   Wallet,
   X,
 } from 'lucide-react';
 import { QuickAddTransactionModal } from '@/components/transactions/QuickAddTransactionModal';
+import { PaisaFlowLogo } from '@/components/ui/FintechIcons';
 import { useAuth } from '@/contexts/AuthContext';
 import { useDashboardData } from '@/hooks/useFinanceData';
 
@@ -69,14 +70,14 @@ export function AppShell() {
   return (
     <div className="min-h-screen flex bg-background text-foreground">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col border-r border-border bg-card">
-        <div className="flex h-16 items-center gap-2.5 border-b border-border px-5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 text-primary">
-            <BarChart3 className="h-5 w-5" />
-          </div>
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col border-r border-border bg-card/90 backdrop-blur-md">
+        <div className="flex h-16 items-center gap-3 border-b border-border px-5">
+          <PaisaFlowLogo className="h-9 w-9 shrink-0 shadow-sm" />
           <div>
-            <p className="text-sm font-semibold tracking-tight">PaisaFlow</p>
-            <p className="text-[11px] text-muted-foreground">Personal Finance OS</p>
+            <p className="text-base font-bold tracking-tight">
+              Paisa<span className="text-primary">Flow</span>
+            </p>
+            <p className="text-[11px] text-muted-foreground">Track · Plan · Grow</p>
           </div>
         </div>
 
@@ -86,10 +87,10 @@ export function AppShell() {
               key={to}
               to={to}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
+                `flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition ${
                   isActive
-                    ? 'bg-primary/15 text-primary'
-                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                    ? 'border border-primary/25 bg-primary/15 text-primary shadow-sm'
+                    : 'text-muted-foreground hover:bg-muted/70 hover:text-foreground'
                 }`
               }
             >
@@ -119,9 +120,14 @@ export function AppShell() {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div className="fixed inset-0 bg-black/60" onClick={() => setMobileMenuOpen(false)} />
-          <aside className="relative z-10 flex w-64 flex-col border-r border-border bg-card">
+          <aside className="relative z-10 flex w-64 flex-col border-r border-border bg-card/95 backdrop-blur-md">
             <div className="flex h-14 items-center justify-between border-b border-border px-4">
-              <span className="font-semibold">PaisaFlow</span>
+              <div className="flex items-center gap-2.5">
+                <PaisaFlowLogo className="h-8 w-8 shrink-0" />
+                <span className="font-bold tracking-tight">
+                  Paisa<span className="text-primary">Flow</span>
+                </span>
+              </div>
               <button
                 type="button"
                 aria-label="Close navigation"
@@ -138,10 +144,10 @@ export function AppShell() {
                   to={to}
                   onClick={() => setMobileMenuOpen(false)}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
+                    `flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition ${
                       isActive
-                        ? 'bg-primary/15 text-primary'
-                        : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                        ? 'border border-primary/25 bg-primary/15 text-primary'
+                        : 'text-muted-foreground hover:bg-muted/70 hover:text-foreground'
                     }`
                   }
                 >
@@ -165,35 +171,51 @@ export function AppShell() {
       )}
 
       {/* Main Content */}
-      <div className="flex flex-1 flex-col min-w-0 pb-16 lg:pb-0">
-        <header className="flex h-14 lg:h-16 items-center justify-between border-b border-border bg-card/60 px-4 lg:px-6">
+      <div className="flex flex-1 flex-col min-w-0 pb-20 lg:pb-0">
+        <header className="flex h-14 lg:h-16 items-center justify-between border-b border-border bg-card/75 backdrop-blur-md px-4 lg:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
               aria-label="Open navigation"
               onClick={() => setMobileMenuOpen(true)}
-              className="rounded-md p-2 text-muted-foreground hover:bg-muted lg:hidden"
+              className="rounded-lg p-2 text-muted-foreground hover:bg-muted lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <span className="hidden sm:inline text-xs font-medium text-muted-foreground">
+            <div className="flex items-center gap-2 lg:hidden">
+              <PaisaFlowLogo className="h-7 w-7 shrink-0" />
+              <div>
+                <p className="text-sm font-bold leading-none">
+                  Paisa<span className="text-primary">Flow</span>
+                </p>
+                <p className="text-[10px] text-muted-foreground">Track · Plan · Grow</p>
+              </div>
+            </div>
+            <span className="hidden lg:inline text-xs font-medium text-muted-foreground">
               Know where your money goes. Know where your money should go.
             </span>
           </div>
 
           <div className="flex items-center gap-2.5">
-            <span className="hidden md:inline rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+            <span className="hidden md:inline rounded-full border border-border bg-muted/60 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
               INR (₹) • IST
             </span>
             <button
               type="button"
               onClick={() => setQuickAddOpen(true)}
               title="Quick Add Transaction (Shift+N)"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground shadow-sm hover:opacity-90"
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground shadow-sm shadow-primary/20 hover:opacity-90"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Quick Add</span>
             </button>
+            <Link
+              to="/settings"
+              aria-label="Account Settings"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-muted/70 text-foreground hover:border-primary/50"
+            >
+              <User className="h-4 w-4 text-primary" />
+            </Link>
           </div>
         </header>
 
@@ -205,7 +227,7 @@ export function AppShell() {
       {/* Mobile Quick Bottom Bar */}
       <nav
         aria-label="Mobile quick navigation"
-        className="fixed bottom-0 inset-x-0 z-40 flex items-center justify-around border-t border-border bg-card py-2 lg:hidden"
+        className="fixed bottom-0 inset-x-0 z-40 flex items-center justify-around border-t border-border bg-card/95 backdrop-blur-md py-2 lg:hidden"
       >
         <NavLink
           to="/dashboard"
@@ -233,9 +255,9 @@ export function AppShell() {
           type="button"
           onClick={() => setQuickAddOpen(true)}
           aria-label="Quick Add Transaction"
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground shadow"
+          className="-mt-5 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/30 ring-4 ring-background transition hover:scale-105"
         >
-          <Plus className="h-5 w-5" />
+          <Plus className="h-5 w-5 stroke-[2.5]" />
         </button>
         <NavLink
           to="/payouts"

@@ -4,48 +4,49 @@
 
 @layer base {
   :root {
-    --background: 222 47% 98%;
-    --foreground: 222 47% 11%;
+    --background: 192 38% 97%;
+    --foreground: 226 75% 14%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 226 75% 14%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 158 64% 38%;
+    --popover-foreground: 226 75% 14%;
+    --primary: 175 62% 36%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 215 28% 92%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 215 28% 94%;
-    --muted-foreground: 215 16% 42%;
-    --accent: 158 64% 92%;
-    --accent-foreground: 158 64% 22%;
+    --secondary: 184 32% 91%;
+    --secondary-foreground: 226 75% 14%;
+    --muted: 192 26% 93%;
+    --muted-foreground: 215 22% 40%;
+    --accent: 171 65% 90%;
+    --accent-foreground: 181 84% 20%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
-    --border: 214 32% 88%;
-    --input: 214 32% 88%;
-    --ring: 158 64% 38%;
-    --radius: 0.625rem;
+    --border: 196 26% 86%;
+    --input: 196 26% 86%;
+    --ring: 175 62% 36%;
+    --radius: 0.75rem;
   }
 
+  /* Midnight Navy (#021048) + Deep Teal (#085C5E) + Seafoam (#2AA198) + Mint Aqua (#88F5E3) */
   .dark {
-    --background: 222 36% 7%;
-    --foreground: 210 40% 96%;
-    --card: 222 32% 10%;
-    --card-foreground: 210 40% 96%;
-    --popover: 222 32% 10%;
-    --popover-foreground: 210 40% 96%;
-    --primary: 158 64% 44%;
-    --primary-foreground: 222 47% 7%;
-    --secondary: 217 26% 16%;
-    --secondary-foreground: 210 40% 96%;
-    --muted: 217 26% 14%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 158 40% 16%;
-    --accent-foreground: 158 64% 68%;
-    --destructive: 0 68% 52%;
+    --background: 228 84% 8%;
+    --foreground: 174 52% 96%;
+    --card: 227 72% 12%;
+    --card-foreground: 174 52% 96%;
+    --popover: 227 72% 11%;
+    --popover-foreground: 174 52% 96%;
+    --primary: 168 79% 56%;
+    --primary-foreground: 228 92% 11%;
+    --secondary: 218 58% 18%;
+    --secondary-foreground: 174 52% 96%;
+    --muted: 221 56% 16%;
+    --muted-foreground: 194 28% 68%;
+    --accent: 181 78% 20%;
+    --accent-foreground: 170 86% 78%;
+    --destructive: 0 70% 54%;
     --destructive-foreground: 0 0% 98%;
-    --border: 217 24% 18%;
-    --input: 217 24% 20%;
-    --ring: 158 64% 44%;
+    --border: 210 54% 22%;
+    --input: 214 50% 22%;
+    --ring: 170 84% 62%;
   }
 }
 
@@ -54,7 +55,13 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  .dark body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% 0%, rgba(8, 92, 94, 0.24), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 90% 10%, rgba(42, 161, 152, 0.14), transparent 55%);
+    background-attachment: fixed;
   }
 }
 

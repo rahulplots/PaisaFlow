@@ -74,11 +74,11 @@ const DEFAULT_DASHBOARD_LAYOUT: DashboardLayoutPreferences = {
 };
 
 const ACCENT_HSL: Record<AppPreferences['accentColor'], { primary: string; ring: string }> = {
-  emerald: { primary: '158 64% 44%', ring: '158 64% 44%' },
-  teal: { primary: '173 66% 40%', ring: '173 66% 40%' },
-  blue: { primary: '217 85% 58%', ring: '217 85% 58%' },
-  amber: { primary: '38 92% 50%', ring: '38 92% 50%' },
-  violet: { primary: '262 80% 62%', ring: '262 80% 62%' },
+  emerald: { primary: '168 79% 56%', ring: '170 84% 62%' },
+  teal: { primary: '175 62% 46%', ring: '175 68% 54%' },
+  blue: { primary: '217 85% 60%', ring: '217 85% 64%' },
+  amber: { primary: '38 92% 52%', ring: '38 92% 56%' },
+  violet: { primary: '262 80% 64%', ring: '262 80% 68%' },
 };
 
 interface PreferencesContextValue {

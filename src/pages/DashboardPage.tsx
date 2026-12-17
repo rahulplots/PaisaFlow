@@ -4,15 +4,25 @@ import {
   AlertTriangle,
   ArrowDownLeft,
   ArrowUpRight,
+  BarChart3,
+  Calendar,
   CalendarClock,
+  CalendarDays,
+  CalendarPlus,
+  ChevronRight,
+  Eye,
+  EyeOff,
   HelpCircle,
   History,
   Info,
   Landmark,
+  Lightbulb,
   Plus,
   RefreshCw,
   ShieldCheck,
   SlidersHorizontal,
+  Target,
+  TrendingUp,
   Wallet,
 } from 'lucide-react';
 import {
@@ -29,6 +39,12 @@ import { DashboardCustomizeModal } from '@/components/dashboard/DashboardCustomi
 import { LedgerDrilldownModal } from '@/components/dashboard/LedgerDrilldownModal';
 import { QuickAddTransactionModal } from '@/components/transactions/QuickAddTransactionModal';
 import { EmptyState } from '@/components/ui/EmptyState';
+import {
+  AmberWaveAccent,
+  HeroWalletIllustration,
+  MiniBarsAccent,
+  SparklineAccent,
+} from '@/components/ui/FintechIcons';
 import { Modal } from '@/components/ui/Modal';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePreferences } from '@/contexts/PreferencesContext';
@@ -77,6 +93,7 @@ export function DashboardPage() {
 
   const [quickAddOpen, setQuickAddOpen] = useState(false);
   const [customizeOpen, setCustomizeOpen] = useState(false);
+  const [hideBalances, setHideBalances] = useState(false);
   const [formulaModal, setFormulaModal] = useState<'actual' | 'safe' | 'legacy' | null>(null);
   const [drilldown, setDrilldown] = useState<{
     open: boolean;
@@ -399,39 +416,55 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header & Controls */}
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Financial Dashboard</h1>
-          <p className="text-xs text-muted-foreground">
-            Live database position • Range: <span className="font-medium text-foreground">{activeRange.startDate}</span> to{' '}
-            <span className="font-medium text-foreground">{activeRange.endDate}</span>
-          </p>
-        </div>
+      {/* Hero Header Card */}
+      <section className="relative overflow-hidden rounded-2xl border border-[#2AA198]/35 bg-gradient-to-br from-[#021048] via-[#052954] to-[#085C5E]/90 p-5 text-white shadow-lg shadow-[#021048]/40">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#88F5E3]/30 bg-[#085C5E]/60 text-[#88F5E3]">
+              <CalendarDays className="h-5 w-5" />
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight text-white">Financial Dashboard</h1>
+              <p className="mt-0.5 text-xs text-[#88F5E3]/80">
+                Live database position • Range:{' '}
+                <span className="font-semibold text-white">{activeRange.startDate}</span> to{' '}
+                <span className="font-semibold text-white">{activeRange.endDate}</span>
+              </p>
+            </div>
+          </div>
 
+          <div className="hidden sm:block shrink-0">
+            <HeroWalletIllustration className="h-20 w-28 drop-shadow-md" />
+          </div>
+        </div>
+      </section>
+
+      {/* Timeframe Pills & Action Controls */}
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           {/* Date Range Switcher */}
-          <div className="inline-flex rounded-lg border border-border bg-card p-1">
-            {(['today', 'this_week', 'this_month', 'this_year', 'custom'] as const).map((preset) => (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(
+              [
+                { id: 'today', label: 'Daily', icon: CalendarDays },
+                { id: 'this_week', label: 'Weekly', icon: BarChart3 },
+                { id: 'this_month', label: 'Monthly', icon: Calendar },
+                { id: 'this_year', label: 'Yearly', icon: TrendingUp },
+                { id: 'custom', label: 'Custom', icon: SlidersHorizontal },
+              ] as const
+            ).map(({ id, label, icon: Icon }) => (
               <button
-                key={preset}
+                key={id}
                 type="button"
-                onClick={() => setRangePreset(preset)}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium transition ${
-                  rangePreset === preset
-                    ? 'bg-primary text-primary-foreground'
-                    : 'text-muted-foreground hover:text-foreground'
+                onClick={() => setRangePreset(id)}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
+                  rangePreset === id
+                    ? 'border-primary bg-primary text-primary-foreground shadow-sm shadow-primary/25 font-semibold'
+                    : 'border-border bg-card/80 text-muted-foreground hover:border-[#2AA198]/50 hover:text-foreground'
                 }`}
               >
-                {preset === 'today'
-                  ? 'Daily'
-                  : preset === 'this_week'
-                  ? 'Weekly'
-                  : preset === 'this_month'
-                  ? 'Monthly'
-                  : preset === 'this_year'
-                  ? 'Yearly'
-                  : 'Custom'}
+                <Icon className="h-3.5 w-3.5" />
+                {label}
               </button>
             ))}
           </div>
@@ -443,7 +476,7 @@ export function DashboardPage() {
                 aria-label="Start date"
                 value={customStart}
                 onChange={(e) => setCustomStart(e.target.value)}
-                className="rounded-lg border border-input bg-card px-2 py-1 text-xs"
+                className="rounded-full border border-input bg-card px-3 py-1 text-xs"
               />
               <span className="text-xs text-muted-foreground">to</span>
               <input
@@ -451,26 +484,28 @@ export function DashboardPage() {
                 aria-label="End date"
                 value={customEnd}
                 onChange={(e) => setCustomEnd(e.target.value)}
-                className="rounded-lg border border-input bg-card px-2 py-1 text-xs"
+                className="rounded-full border border-input bg-card px-3 py-1 text-xs"
               />
             </div>
           )}
+        </div>
 
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setCustomizeOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium hover:bg-muted"
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold hover:border-[#2AA198]/60 hover:bg-muted/70"
           >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
+            <SlidersHorizontal className="h-3.5 w-3.5 text-[#2AA198]" />
             Customize
           </button>
 
           <button
             type="button"
             onClick={() => setQuickAddOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground shadow-sm hover:opacity-90"
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground shadow-sm shadow-primary/25 hover:opacity-90"
           >
-            <Plus className="h-3.5 w-3.5" />
+            <Plus className="h-3.5 w-3.5 stroke-[2.5]" />
             Quick Add
           </button>
         </div>
@@ -537,28 +572,60 @@ export function DashboardPage() {
                     });
                   }
                 }}
-                className={`group cursor-pointer rounded-xl border border-border bg-card ${densityPad} transition hover:border-primary/50`}
+                className={`group relative cursor-pointer overflow-hidden rounded-2xl border border-[#2AA198]/45 bg-gradient-to-br from-[#085C5E]/55 via-card to-card ${densityPad} shadow-md transition hover:border-[#88F5E3]/70`}
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-muted-foreground">Actual Cash Balance</span>
-                  <button
-                    type="button"
-                    aria-label="Explain Actual Cash Balance calculation"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setFormulaModal('actual');
-                    }}
-                    className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
-                  >
-                    <HelpCircle className="h-3.5 w-3.5" />
-                  </button>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#88F5E3]/40 bg-[#085C5E]/60 text-[#88F5E3] shadow-inner">
+                      <Wallet className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-xs font-medium text-muted-foreground">Actual Cash Balance</span>
+                        <button
+                          type="button"
+                          aria-label={hideBalances ? 'Show balances' : 'Hide balances'}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setHideBalances((v) => !v);
+                          }}
+                          className="rounded p-0.5 text-muted-foreground hover:text-foreground"
+                        >
+                          {hideBalances ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                        </button>
+                      </div>
+                      <p className="mt-1 text-2xl font-bold tabular-nums tracking-tight">
+                        {hideBalances
+                          ? '₹••••••'
+                          : formatInr(actualCashBalancePaise, { showPaise, format: currencyFormat })}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      aria-label="Explain Actual Cash Balance calculation"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setFormulaModal('actual');
+                      }}
+                      className="rounded-full p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                    >
+                      <HelpCircle className="h-3.5 w-3.5" />
+                    </button>
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full border border-border bg-background/50 text-muted-foreground group-hover:text-foreground">
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
                 </div>
-                <p className="mt-2 text-2xl font-bold tabular-nums tracking-tight">
-                  {formatInr(actualCashBalancePaise, { showPaise, format: currencyFormat })}
-                </p>
-                <p className="mt-1 text-[11px] text-muted-foreground">
-                  Across {activeAccounts.length} active account(s) • Click for ledger
-                </p>
+
+                <div className="mt-2 flex items-end justify-between gap-2">
+                  <p className="text-[11px] text-muted-foreground">
+                    Across {activeAccounts.length} active account(s) • Click for ledger
+                  </p>
+                  <SparklineAccent color="#88F5E3" />
+                </div>
               </div>
             )}
 
@@ -574,50 +641,84 @@ export function DashboardPage() {
                 }
                 role="button"
                 tabIndex={0}
-                className={`cursor-pointer rounded-xl border border-border bg-card ${densityPad} transition hover:border-primary/50`}
+                className={`group relative cursor-pointer overflow-hidden rounded-2xl border border-sky-400/35 bg-gradient-to-br from-[#021048] via-[#072B6B]/65 to-card ${densityPad} shadow-md transition hover:border-sky-300/60`}
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-muted-foreground">Safe-to-Spend</span>
-                  <button
-                    type="button"
-                    aria-label="Explain Safe-to-Spend calculation"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setFormulaModal('safe');
-                    }}
-                    className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
-                  >
-                    <HelpCircle className="h-3.5 w-3.5" />
-                  </button>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-sky-400/40 bg-sky-500/20 text-sky-300 shadow-inner">
+                      <ShieldCheck className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-xs font-medium text-muted-foreground">Safe-to-Spend</span>
+                      <p
+                        className={`mt-1 text-2xl font-bold tabular-nums tracking-tight ${
+                          safeToSpendPaise < 0 ? 'text-red-400' : 'text-[#88F5E3]'
+                        }`}
+                      >
+                        {hideBalances
+                          ? '₹••••••'
+                          : formatInr(safeToSpendPaise, { showPaise, format: currencyFormat })}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      aria-label="Explain Safe-to-Spend calculation"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setFormulaModal('safe');
+                      }}
+                      className="rounded-full p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                    >
+                      <HelpCircle className="h-3.5 w-3.5" />
+                    </button>
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full border border-border bg-background/50 text-muted-foreground group-hover:text-foreground">
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
                 </div>
-                <p
-                  className={`mt-2 text-2xl font-bold tabular-nums tracking-tight ${
-                    safeToSpendPaise < 0 ? 'text-red-400' : 'text-emerald-400'
-                  }`}
-                >
-                  {formatInr(safeToSpendPaise, { showPaise, format: currencyFormat })}
-                </p>
-                <p className="mt-1 text-[11px] text-muted-foreground">
-                  Cash minus active commitments & reserved savings
-                </p>
+
+                <div className="mt-2 flex items-end justify-between gap-2">
+                  <p className="text-[11px] text-muted-foreground">
+                    Cash minus active commitments & reserved savings
+                  </p>
+                  <MiniBarsAccent color="#38BDF8" />
+                </div>
               </div>
             )}
 
             {isWidgetVisible('active_commitments') && (
               <Link
                 to="/liabilities"
-                className={`block rounded-xl border border-border bg-card ${densityPad} transition hover:border-primary/50`}
+                className={`group relative block overflow-hidden rounded-2xl border border-amber-400/35 bg-gradient-to-br from-amber-500/20 via-card to-card ${densityPad} shadow-md transition hover:border-amber-400/65`}
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-muted-foreground">Active Commitments</span>
-                  <CalendarClock className="h-4 w-4 text-amber-400" />
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-amber-400/40 bg-amber-500/20 text-amber-300 shadow-inner">
+                      <CalendarPlus className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-xs font-medium text-muted-foreground">Active Commitments</span>
+                      <p className="mt-1 text-2xl font-bold tabular-nums tracking-tight">
+                        {hideBalances
+                          ? '₹••••••'
+                          : formatInr(activeCommitmentsPaise, { showPaise, format: currencyFormat })}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-border bg-background/50 text-muted-foreground group-hover:text-foreground">
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </span>
                 </div>
-                <p className="mt-2 text-2xl font-bold tabular-nums tracking-tight">
-                  {formatInr(activeCommitmentsPaise, { showPaise, format: currencyFormat })}
-                </p>
-                <p className="mt-1 text-[11px] text-muted-foreground">
-                  {data.commitments.length} active reservation(s) reducing Safe-to-Spend
-                </p>
+
+                <div className="mt-2 flex items-end justify-between gap-2">
+                  <p className="text-[11px] text-muted-foreground">
+                    {data.commitments.length} active reservation(s) reducing Safe-to-Spend
+                  </p>
+                  <AmberWaveAccent />
+                </div>
               </Link>
             )}
 
@@ -626,20 +727,57 @@ export function DashboardPage() {
                 onClick={() => setFormulaModal('legacy')}
                 role="button"
                 tabIndex={0}
-                className={`cursor-pointer rounded-xl border border-border bg-card ${densityPad} transition hover:border-primary/50`}
+                className={`group relative cursor-pointer overflow-hidden rounded-2xl border border-[#2AA198]/35 bg-gradient-to-br from-[#021048] via-[#085C5E]/35 to-card ${densityPad} shadow-md transition hover:border-[#88F5E3]/60`}
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-muted-foreground">Legacy Outstanding</span>
-                  <History className="h-4 w-4 text-cyan-400" />
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-cyan-400/40 bg-cyan-500/15 text-cyan-300 shadow-inner">
+                      <History className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-xs font-medium text-muted-foreground">Legacy Outstanding</span>
+                      <p className="mt-1 text-2xl font-bold tabular-nums tracking-tight">
+                        {hideBalances
+                          ? '₹••••••'
+                          : formatInr(legacySummary.totalOutstandingPaise, { showPaise, format: currencyFormat })}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-border bg-background/50 text-muted-foreground group-hover:text-foreground">
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </span>
                 </div>
-                <p className="mt-2 text-2xl font-bold tabular-nums tracking-tight">
-                  {formatInr(legacySummary.totalOutstandingPaise, { showPaise, format: currencyFormat })}
-                </p>
-                <p className="mt-1 text-[11px] text-muted-foreground">
-                  Historical carry • Isolated from Bank Balance
-                </p>
+
+                <div className="mt-2 flex items-end justify-between gap-2">
+                  <p className="text-[11px] text-muted-foreground">
+                    Historical carry • Isolated from Bank Balance
+                  </p>
+                  <SparklineAccent color="#2AA198" />
+                </div>
               </div>
             )}
+          </div>
+
+          {/* Insight Strip */}
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#2AA198]/35 bg-gradient-to-r from-[#085C5E]/40 via-card to-[#021048]/80 px-4 py-3">
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-400/15 text-amber-300">
+                <Lightbulb className="h-4 w-4" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold">Plan smart. Spend better.</p>
+                <p className="text-[11px] text-muted-foreground">
+                  Track daily expenses separately from legacy obligations to keep cash clarity.
+                </p>
+              </div>
+            </div>
+            <Link
+              to="/savings"
+              aria-label="Savings Goals"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#88F5E3]/30 bg-background/40 text-[#88F5E3] hover:bg-primary/15"
+            >
+              <Target className="h-4 w-4" />
+            </Link>
           </div>
 
           {/* Secondary Metric Strip: Today, Period, Expected Payout, Health */}

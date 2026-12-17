@@ -104,3 +104,12 @@
   - Updated `TESTING.md` with complete 11-file test matrix and live-environment verification scope.
   - Audited `src/` for `localStorage`, `service_role`, and sensitive credential keywords (`0` matches).
   - Verified clean `npm run lint`, `npm run build`, and `npm test`.
+
+## v1.1 UI Polish — Midnight Navy, Deep Teal & Mint Aqua Redesign
+- **Date:** 2026-12-17
+- **Status:** Implemented & Locally Verified
+- **Completed:**
+  - Updated global dark/light color tokens in `src/index.css` and `src/contexts/PreferencesContext.tsx` to Midnight Navy (`#021048`), Deep Teal (`#085C5E`), Seafoam Teal (`#2AA198`), and Mint Aqua (`#88F5E3`).
+  - Created custom vector fintech icons & brand illustrations (`PaisaFlowLogo`, `HeroWalletIllustration`, `SparklineAccent`, `MiniBarsAccent`, `AmberWaveAccent`) in `src/components/ui/FintechIcons.tsx`.
+  - Upgraded `AppShell.tsx` (branded header/drawer, floating centered `+` mobile quick-action FAB, profile shortcut), `DashboardPage.tsx` (hero banner, pill timeframe switcher, icon-badged 4-pillar cards with privacy eye-toggle, `"Plan smart. Spend better."` insight strip), `DashboardCharts.tsx`, `LoginPage.tsx`, and `SignupPage.tsx`.
+  - Verified `npm run lint`, `npm test` (`11` test files, `54` tests), and `npm run build`.

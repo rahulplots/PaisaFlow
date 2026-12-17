@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, Navigate } from 'react-router-dom';
-import { AlertTriangle, Lock, Mail, UserPlus, User } from 'lucide-react';
+import { AlertTriangle, Lock, Mail, User } from 'lucide-react';
+import { PaisaFlowLogo } from '@/components/ui/FintechIcons';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/services/supabase/client';
 
@@ -61,8 +62,8 @@ export function SignupPage() {
     <div className="min-h-screen flex items-center justify-center bg-background px-4 py-12">
       <div className="w-full max-w-md space-y-6 rounded-xl border border-border bg-card p-8 shadow-lg">
         <div className="space-y-2 text-center">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-lg bg-primary/15 text-primary">
-            <UserPlus className="h-6 w-6" />
+          <div className="mx-auto flex justify-center">
+            <PaisaFlowLogo className="h-12 w-12" />
           </div>
           <h1 className="text-2xl font-semibold tracking-tight">Create your PaisaFlow account</h1>
           <p className="text-sm text-muted-foreground">
