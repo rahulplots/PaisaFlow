@@ -44,6 +44,10 @@ describe('Phase 1 Database Schema & Security Invariants', () => {
   const schemaSql = readFileSync(path.join(MIGRATIONS_DIR, '0001_initial_schema.sql'), 'utf8');
   const rlsSql = readFileSync(path.join(MIGRATIONS_DIR, '0002_rls_and_storage.sql'), 'utf8');
   const rpcSql = readFileSync(path.join(MIGRATIONS_DIR, '0003_financial_rpcs_and_views.sql'), 'utf8');
+  const resetSql = readFileSync(
+    path.join(MIGRATIONS_DIR, '0005_account_reset_and_delete.sql'),
+    'utf8'
+  );
 
   it('defines all 23 relational tables', () => {
     for (const table of EXPECTED_TABLES) {
@@ -79,6 +83,20 @@ describe('Phase 1 Database Schema & Security Invariants', () => {
     for (const fn of EXPECTED_RPCS) {
       expect(rpcSql).toMatch(new RegExp(`CREATE OR REPLACE FUNCTION public\\.${fn}\\(`, 'i'));
     }
+  });
+
+  it('defines guarded fresh-start reset and self-service account deletion RPCs', () => {
+    expect(resetSql).toMatch(/CREATE OR REPLACE FUNCTION public\.reset_user_financial_data\(/i);
+    expect(resetSql).toMatch(/CREATE OR REPLACE FUNCTION public\.delete_own_user_account\(/i);
+    expect(resetSql).toMatch(
+      /REVOKE ALL ON FUNCTION public\._purge_user_financial_records\(uuid\) FROM PUBLIC, anon, authenticated/i
+    );
+    expect(resetSql).toMatch(
+      /GRANT EXECUTE ON FUNCTION public\.reset_user_financial_data\(text\) TO authenticated/i
+    );
+    expect(resetSql).toMatch(
+      /GRANT EXECUTE ON FUNCTION public\.delete_own_user_account\(text\) TO authenticated/i
+    );
   });
 
   it('never references Supabase service_role key in src/', () => {

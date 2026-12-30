@@ -123,3 +123,12 @@
   - Created shared `PageHeader` component (`src/components/ui/PageHeader.tsx`) with Midnight Navy → Deep Teal gradient, icon badge, today's date badge, and responsive action slot, and rolled it out across all 13 pages (`DashboardPage`, `TransactionsPage`, `AccountsPage`, `EarningsPage`, `PayoutsPage`, `LegacyCarryPage`, `LiabilitiesPage`, `BudgetsPage`, `SavingsPage`, `ForecastPage`, `CalendarPage`, `ReportsPage`, `SettingsPage`).
   - Added `overflow-x-hidden` on `html, body` (`src/index.css`) and outer `AppShell` flex wrapper (`min-w-0` on `<main>`) to eliminate mobile horizontal scroll overflow.
   - Verified `npm run lint` (`tsc --noEmit`), `npm test` (`11` test files, `54` tests), and `npm run build`.
+
+## v1.3 Self-Service Fresh Start Reset & Account Deletion
+- **Date:** 2026-12-30
+- **Status:** Implemented & Locally Verified
+- **Completed:**
+  - Authored `supabase/migrations/0005_account_reset_and_delete.sql` with FK-safe `_purge_user_financial_records` (revoked from `PUBLIC`/`anon`/`authenticated`), `reset_user_financial_data('FRESH START')` (wipes all user financial data, re-seeds starter categories, resets onboarding flag), and `delete_own_user_account('DELETE ACCOUNT')` (wipes all user tables + `auth.users`).
+  - Added `deleteEmptyAccount`, `resetUserFinancialData`, and `deleteOwnUserAccount` (with receipt storage cleanup) in `src/services/supabase/modulesService.ts`.
+  - Added **Fresh Start & Account Deletion** Danger Zone with typed-phrase confirmation and JSON backup prompt in `src/pages/SettingsPage.tsx`, and unused account deletion in `src/pages/AccountsPage.tsx`.
+  - Updated `tests/schema.test.ts`, `DATABASE_SETUP.md`, `SECURITY.md`, and added `tests/account-reset.test.tsx`.

@@ -14,7 +14,7 @@
 ## 3. Financial Integrity & Auditability
 - **Append-Only Audit Trail:** `audit_logs` permits `SELECT` and `INSERT` only in RLS (no `UPDATE` or `DELETE`).
 - **No Hard Deletion of Posted Ledger History:** `transactions`, `payout_records`, `legacy_carries`, `legacy_adjustments`, and `liability_payments` disallow `DELETE` in RLS. Corrections use `void_transaction` (with mandatory `void_reason` and atomic reversal of linked repayments/payouts/transfers) or `adjust_legacy_carry`.
-- **Atomic RPCs (`0003_financial_rpcs_and_views.sql`):** `create_transaction_entry`, `create_internal_transfer`, `record_debt_repayment`, `adjust_legacy_carry`, `record_payout_and_reconcile`, and `void_transaction` run as `SECURITY DEFINER` with `SET search_path = public`, verify `auth.uid()`, acquire `FOR UPDATE` row locks, and enforce client `idempotency_key` deduplication.
+- **Atomic RPCs (`0003_financial_rpcs_and_views.sql` & `0005_account_reset_and_delete.sql`):** `create_transaction_entry`, `create_internal_transfer`, `record_debt_repayment`, `adjust_legacy_carry`, `record_payout_and_reconcile`, `void_transaction`, `reset_user_financial_data`, and `delete_own_user_account` run as `SECURITY DEFINER` with locked `search_path`, verify `auth.uid()`, acquire `FOR UPDATE` row locks on ledger mutations, enforce typed confirmation (`FRESH START` / `DELETE ACCOUNT`) for workspace reset or permanent self-deletion, and enforce client `idempotency_key` deduplication.
 - **Integer Paise Precision:** All monetary columns use PostgreSQL `bigint` paise and JS `Number.isSafeInteger` / `BigInt` utilities (`src/domain/finance/money.ts`).
 - **Input Validation:** Client-side Zod schemas (`src/domain/validation/financeSchemas.ts`) paired with PostgreSQL `CHECK` constraints.
 

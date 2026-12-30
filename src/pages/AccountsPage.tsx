@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Archive, ArrowLeftRight, CheckCircle2, Edit3, Landmark, Plus, Scale } from 'lucide-react';
+import { Archive, ArrowLeftRight, CheckCircle2, Edit3, Landmark, Plus, Scale, Trash2 } from 'lucide-react';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Modal } from '@/components/ui/Modal';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -19,6 +20,7 @@ import { useDashboardData, useInvalidateFinanceQueries } from '@/hooks/useFinanc
 import { createInternalTransfer } from '@/services/supabase/financeService';
 import {
   createAccount,
+  deleteEmptyAccount,
   fetchAccountReconciliations,
   recordAccountReconciliation,
   updateAccount,
@@ -66,6 +68,9 @@ export function AccountsPage() {
   const [postAdj, setPostAdj] = useState(false);
   const [reconcileNotes, setReconcileNotes] = useState('');
   const [reconciling, setReconciling] = useState(false);
+
+  const [deleteTarget, setDeleteTarget] = useState<AccountBalanceViewRow | null>(null);
+  const [deletingAccount, setDeletingAccount] = useState(false);
 
   const visibleAccounts = useMemo(
     () => data.accounts.filter((a) => (showArchived ? true : !a.is_archived)),
@@ -368,6 +373,15 @@ export function AccountsPage() {
                     className="rounded p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
                   >
                     <Archive className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    title="Delete Unused Account"
+                    aria-label={`Delete ${acc.name}`}
+                    onClick={() => setDeleteTarget(acc)}
+                    className="rounded p-1.5 text-muted-foreground hover:bg-destructive/15 hover:text-destructive"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>
@@ -752,6 +766,44 @@ export function AccountsPage() {
           </form>
         )}
       </Modal>
+
+      <ConfirmDialog
+        open={deleteTarget !== null}
+        onClose={() => {
+          if (!deletingAccount) setDeleteTarget(null);
+        }}
+        onConfirm={async () => {
+          if (!user || !deleteTarget) return;
+          setDeletingAccount(true);
+          try {
+            await deleteEmptyAccount(user.id, deleteTarget.account_id);
+            await invalidateFinance();
+            pushToast({
+              variant: 'info',
+              title: 'Account deleted',
+              description: `${deleteTarget.name} was permanently removed.`,
+            });
+            setDeleteTarget(null);
+          } catch (err) {
+            pushToast({
+              variant: 'error',
+              title: 'Cannot delete account',
+              description: getErrorMessage(err, 'Archive this account if it has ledger activity.'),
+            });
+          } finally {
+            setDeletingAccount(false);
+          }
+        }}
+        loading={deletingAccount}
+        title="Delete Unused Account?"
+        description={
+          deleteTarget
+            ? `Permanently delete "${deleteTarget.name}"? Only accounts with zero ledger transactions, recurring rules, or reconciliations can be removed; accounts with history must be archived.`
+            : ''
+        }
+        confirmLabel="Delete Account"
+        destructive
+      />
     </div>
   );
 }

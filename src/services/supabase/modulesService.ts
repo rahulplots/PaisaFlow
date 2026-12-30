@@ -886,3 +886,120 @@ export async function executeRecurringRuleNow(
     .eq('user_id', userId);
   if (error) throw error;
 }
+
+/* -------------------- ACCOUNT CLEANUP, RESET & DELETION -------------------- */
+
+/**
+ * Deletes an unused bank/cash/wallet account only if it has zero ledger transactions,
+ * recurring rules, or reconciliation history. Accounts with history must be archived.
+ */
+export async function deleteEmptyAccount(userId: string, accountId: string): Promise<void> {
+  const client = requireSupabaseClient();
+
+  const [txnCountRes, ruleCountRes, recCountRes] = await Promise.all([
+    client
+      .from('transactions')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', userId)
+      .eq('account_id', accountId),
+    client
+      .from('recurring_rules')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', userId)
+      .eq('account_id', accountId),
+    client
+      .from('account_reconciliations')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', userId)
+      .eq('account_id', accountId),
+  ]);
+
+  if (txnCountRes.error) throw txnCountRes.error;
+  if (ruleCountRes.error) throw ruleCountRes.error;
+  if (recCountRes.error) throw recCountRes.error;
+
+  const linkedTotal =
+    (txnCountRes.count ?? 0) + (ruleCountRes.count ?? 0) + (recCountRes.count ?? 0);
+
+  if (linkedTotal > 0) {
+    throw new Error(
+      'This account has ledger transactions, recurring rules, or reconciliations. Archive it instead, or use Fresh Start in Settings to reset everything.'
+    );
+  }
+
+  const { data: before } = await client
+    .from('accounts')
+    .select('*')
+    .eq('id', accountId)
+    .eq('user_id', userId)
+    .maybeSingle<AccountRow>();
+
+  const { error } = await client
+    .from('accounts')
+    .delete()
+    .eq('id', accountId)
+    .eq('user_id', userId);
+  if (error) throw error;
+
+  await client.from('audit_logs').insert({
+    user_id: userId,
+    entity_table: 'accounts',
+    entity_id: accountId,
+    action: 'delete',
+    before_state: before ?? null,
+    reason: 'Deleted unused account with zero ledger activity',
+  });
+}
+
+async function cleanupUserReceiptStorage(userId: string): Promise<void> {
+  const client = requireSupabaseClient();
+  const { data } = await client
+    .from('attachments')
+    .select('storage_path')
+    .eq('user_id', userId);
+
+  const paths = (data ?? [])
+    .map((row) => (row as { storage_path?: string }).storage_path)
+    .filter((p): p is string => Boolean(p));
+
+  for (let i = 0; i < paths.length; i += 50) {
+    await client.storage.from('receipts').remove(paths.slice(i, i + 50));
+  }
+}
+
+/**
+ * Atomically resets all financial records for the current user while keeping their login
+ * credentials intact, returning them to a clean onboarding Fresh Start.
+ */
+export async function resetUserFinancialData(
+  userId: string,
+  confirmationText: string
+): Promise<void> {
+  if (confirmationText.trim() !== 'FRESH START') {
+    throw new Error('Type FRESH START to confirm resetting all financial data.');
+  }
+  const client = requireSupabaseClient();
+  await cleanupUserReceiptStorage(userId);
+  const { error } = await client.rpc('reset_user_financial_data', {
+    p_confirmation: confirmationText.trim(),
+  });
+  if (error) throw error;
+}
+
+/**
+ * Permanently deletes the current user's PaisaFlow account (auth.users + all data).
+ */
+export async function deleteOwnUserAccount(
+  userId: string,
+  confirmationText: string
+): Promise<void> {
+  if (confirmationText.trim() !== 'DELETE ACCOUNT') {
+    throw new Error('Type DELETE ACCOUNT to confirm permanent account deletion.');
+  }
+  const client = requireSupabaseClient();
+  await cleanupUserReceiptStorage(userId);
+  const { error } = await client.rpc('delete_own_user_account', {
+    p_confirmation: confirmationText.trim(),
+  });
+  if (error) throw error;
+}
